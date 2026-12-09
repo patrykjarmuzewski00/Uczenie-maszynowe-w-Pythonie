@@ -1,0 +1,12 @@
+{
+  "ROC-AUC": 0.7756681937258921,
+  "Gini": 0.5513363874517843,
+  "PR-AUC": 0.27243438168981365,
+  "prog": 0.6749999999999999,
+  "recall (wykryci niesp\u0142acaj\u0105cy)": 0.416515609264854,
+  "precision": 0.26071608673726676,
+  "odsetek odrzuconych wnioskow": 0.1289714155637215,
+  "koszt modelu": 20349.0,
+  "koszt bez modelu": 24825.0,
+  "oszczednosc kosztu": 0.18030211480362535
+}
