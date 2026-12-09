@@ -3,7 +3,7 @@
 Projekt końcowy z przedmiotu **Uczenie maszynowe w Pythonie** (Politechnika Gdańska, 2026).
 Autor: **Patryk Jarmużewski**
 
-Model ocenia, czy wnioskodawca będzie miał problemy ze spłatą kredytu. Dane pochodzą z wniosku kredytowego i z historii klienta w Biurze Kredytowym.
+Model ocenia, czy wnioskodawca będzie miał problemy ze spłatą kredytu. Dane pochodzą z wniosku kredytowego, z historii klienta w Biurze Kredytowym i z jego poprzednich wniosków.
 Bank może dzięki temu ograniczyć straty na niespłaconych kredytach bez odrzucania zbyt wielu dobrych klientów.
 
 ## Wyniki
@@ -11,22 +11,23 @@ Bank może dzięki temu ograniczyć straty na niespłaconych kredytach bez odrzu
 | Model | ROC-AUC (5-fold CV) | PR-AUC (CV) |
 |---|---|---|
 | Baseline (Dummy) | 0,500 ± 0,000 | 0,081 ± 0,000 |
-| Regresja logistyczna | 0,752 ± 0,002 | 0,231 ± 0,006 |
-| Drzewo decyzyjne | 0,725 ± 0,002 | 0,196 ± 0,004 |
-| Random Forest | 0,748 ± 0,002 | 0,228 ± 0,008 |
-| XGBoost | 0,768 ± 0,002 | 0,255 ± 0,006 |
-| LightGBM | 0,767 ± 0,003 | 0,255 ± 0,007 |
-| **LightGBM strojony** | **0,771 ± 0,002** | **0,258 ± 0,007** |
+| Regresja logistyczna | 0,757 ± 0,003 | 0,237 ± 0,006 |
+| Drzewo decyzyjne | 0,725 ± 0,002 | 0,196 ± 0,003 |
+| Random Forest | 0,752 ± 0,002 | 0,232 ± 0,006 |
+| XGBoost | 0,772 ± 0,001 | 0,261 ± 0,005 |
+| LightGBM | 0,771 ± 0,002 | 0,260 ± 0,006 |
+| **LightGBM strojony** | **0,775 ± 0,002** | **0,263 ± 0,006** |
 
 **Zbiór testowy (LightGBM strojony):**
-- ROC-AUC **0,776** (Gini 0,55), PR-AUC 0,272.
-- Próg wybrany pod koszt błędów (FN = 5 × FP) odrzuca 12,9% wniosków i wyłapuje 41,7% niespłacających.
-- Łączny koszt błędów spada o **18%** w porównaniu z sytuacją, w której kredyt dostaje każdy.
+- ROC-AUC **0,779** (Gini 0,56), PR-AUC 0,275.
+- Próg wybrany pod koszt błędów (FN = 5 × FP) odrzuca 13,6% wniosków i wyłapuje 44,2% niespłacających.
+- Łączny koszt błędów spada o **19%** w porównaniu z sytuacją, w której kredyt dostaje każdy.
 
 Najważniejsze cechy:
 - zewnętrzne oceny scoringowe (`EXT_MEAN`, `EXT_SOURCE_*`),
 - `CREDIT_TERM` (rata / kwota kredytu),
 - `GOODS_CREDIT_RATIO`, staż pracy,
+- historia poprzednich wniosków (`PREV_CNT_PAYMENT_MEAN`, `PREV_REFUSED_RATE`),
 - zadłużenie w BIK (`BUR_DEBT_CREDIT_RATIO`).
 
 ## Zawartość repozytorium
@@ -42,9 +43,10 @@ Najważniejsze cechy:
 
 ## Dane
 
-Kaggle, [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk/data). Projekt używa dwóch plików:
+Kaggle, [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk/data). Projekt używa trzech plików:
 - `application_train.csv` – 307 511 wniosków,
-- `bureau.csv` – 1,7 mln rekordów z Biura Kredytowego.
+- `bureau.csv` – 1,7 mln rekordów z Biura Kredytowego,
+- `previous_application.csv` – 1,7 mln poprzednich wniosków.
 
 Plików nie ma w repo, bo są za duże i obejmuje je regulamin konkursu. Instrukcja pobrania jest w [`data/README.md`](data/README.md).
 

@@ -1,12 +1,12 @@
 {
-  "ROC-AUC": 0.7756681937258921,
-  "Gini": 0.5513363874517843,
-  "PR-AUC": 0.27243438168981365,
-  "prog": 0.6749999999999999,
-  "recall (wykryci niesp\u0142acaj\u0105cy)": 0.416515609264854,
-  "precision": 0.26071608673726676,
-  "odsetek odrzuconych wnioskow": 0.1289714155637215,
-  "koszt modelu": 20349.0,
+  "ROC-AUC": 0.7785766937357156,
+  "Gini": 0.5571533874714312,
+  "PR-AUC": 0.275358155802471,
+  "prog": 0.6699999999999999,
+  "recall (wykryci niesp\u0142acaj\u0105cy)": 0.4422960725075529,
+  "precision": 0.26214635310970513,
+  "odsetek odrzuconych wnioskow": 0.136206952619427,
+  "koszt modelu": 20026.0,
   "koszt bez modelu": 24825.0,
-  "oszczednosc kosztu": 0.18030211480362535
+  "oszczednosc kosztu": 0.19331319234642497
 }
