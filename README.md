@@ -59,6 +59,3 @@ pip install -r requirements.txt
 # pobierz dane do folderu data/ (patrz data/README.md)
 jupyter notebook scoring_kredytowy.ipynb
 ```
-
-Notebook uruchamia się od góry do dołu bez zmian. Na laptopie trwa to ok. 40–60 min, z czego większość to walidacja krzyżowa i strojenie.
-Wszystkie losowania mają ustalone ziarno (`SEED = 42`), więc wyniki da się powtórzyć.
